@@ -9,7 +9,7 @@
   Cross-Origin-Resource-Policy: same-origin
 
 /assets/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=0, must-revalidate
 
 /*.pdf
   Cache-Control: public, max-age=86400
