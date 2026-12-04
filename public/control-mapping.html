@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Mapping - Julius Davis-Hochstein</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/control-mapping.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+</head>
+<body>
+
+<header class="band">
+<div class="wrap top">
+<div>
+<p class="id crumb"><a href="/">Julius Davis-Hochstein</a> / control mapping</p>
+<h1>Ten projects, mapped to the outcomes they support</h1>
+<p class="lede">Each project from my work in a multi-agency government SOC, mapped to the NIST Cybersecurity Framework 2.0 and CIS Controls v8. A mapping means the work produces or supports that outcome; it is not a formal assessment or audit.</p>
+<div class="nums" id="nums"></div>
+<div class="jump"><a href="#matrix">Project matrix</a><a href="#nist">NIST CSF 2.0 index</a><a href="#cis">CIS Controls v8 index</a></div>
+</div>
+<div class="cov" aria-label="Coverage by framework area">
+<div><h3>NIST CSF 2.0 - outcomes per function</h3><div id="covN"></div></div>
+<div><h3>CIS Controls v8 - safeguards per control</h3><div id="covC"></div></div>
+</div>
+</div>
+</header>
+
+<section class="band pt0" id="matrix">
+<div class="wrap">
+<h2 class="mb16">Project matrix</h2>
+<table class="stack">
+<thead><tr><th class="w34">Project</th><th>NIST CSF 2.0</th><th>CIS Controls v8</th></tr></thead>
+<tbody id="mx"></tbody>
+</table>
+</div>
+</section>
+
+<section class="band pt0" id="nist">
+<div class="wrap"><h2>NIST CSF 2.0 index</h2><div id="ixN"></div></div>
+</section>
+<section class="band pt0" id="cis">
+<div class="wrap"><h2>CIS Controls v8 index</h2><div id="ixC"></div></div>
+</section>
+
+<footer class="band pt0">
+<div class="wrap" class="foot">Outcome and safeguard titles are shortened. Project details are described without agency names, hostnames or internal data. <a href="/">Back to the portfolio</a></div>
+</footer>
+
+<script src="/assets/control-mapping.js" defer></script>
+</body>
+</html>

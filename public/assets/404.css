@@ -1,0 +1,6 @@
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0F17;color:#E8ECF2;font:16px/1.6 'JetBrains Mono',ui-monospace,monospace}
+main{padding:24px;max-width:560px}
+.cmd span{color:#FF9F45}
+.out{margin:4px 0}.dim{color:#97A1AF}
+a{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 18px;border-radius:999px;border:1px solid #2E3748;color:#7AA2FF;text-decoration:none}
+a:hover{border-color:#7AA2FF}

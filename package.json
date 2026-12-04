@@ -1,0 +1,16 @@
+{
+  "name": "jdh-cyber-portfolio",
+  "version": "1.0.0",
+  "description": "Security engineering portfolio - Julius Davis-Hochstein",
+  "scripts": {
+    "regen": "python3 tools/convert.py design/Teams.dc.html public && python3 tools/patch.py public/assets/app.js public/assets/styles.css",
+    "build": "node build.mjs",
+    "preview": "node build.mjs && python3 tools/serve_test.py dist 8787"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "htm": "^3.1.1",
+    "preact": "^10.29.8"
+  }
+}

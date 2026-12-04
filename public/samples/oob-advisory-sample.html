@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample OOB Advisory</title>
+<link rel="stylesheet" href="/assets/advisory.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="sheet">
+
+<div class="sample"><b>Portfolio sample.</b> Recreated from public information to show the format and writing of the out-of-band advisories I author. It was not distributed; the date, number and distribution are illustrative, and it contains no details about any real organization.</div>
+
+<span class="badge">OUT-OF-BAND</span>
+<p class="title">Microsoft Windows Netlogon Elevation of Privilege Vulnerability (CVE-2020-1472, "Zerologon")</p>
+<p class="meta">Advisory #: <b>OOBC 20200925-001</b></p>
+<p class="meta">Classification: <b>CRITICAL</b></p>
+<p class="meta">Distribution: Agency IT leads (22 agencies)</p>
+
+<h2>Executive Summary</h2>
+<p>Microsoft has fixed a flaw in the Windows servers that run Active Directory, the systems that control sign-in for every user and computer on an agency network. Someone who can reach one of these servers over the network, without a password, can use the flaw to take full control of the agency's domain. Working attack code is public, attackers are already using it, and the federal government has ordered its own agencies to apply the fix. Agencies should apply Microsoft's update to every domain controller and confirm it is in place.</p>
+
+<h2>Threat Intel</h2>
+<ul>
+<li>CISA issued Emergency Directive 20-04 on September 18, 2020, requiring federal civilian agencies to update every Windows Server with the domain controller role.</li>
+<li>Multiple public proof-of-concept exploits are available.</li>
+<li>CISA reports active exploitation of CVE-2020-1472 against unpatched domain controllers and has released a patch validation script.</li>
+<li>Microsoft rates the vulnerability Critical; the CVSS v3 base score is 10.0.</li>
+</ul>
+
+<h2>Vulnerable Systems</h2>
+<ul>
+<li>Windows Server domain controllers, including read-only domain controllers (RODC), that have not installed the August 11, 2020 or later security updates.</li>
+<li>Supported versions at time of release: Windows Server 2008 R2 SP1 (Extended Security Update license required), 2012, 2012 R2, 2016, 2019, and Windows Server version 1903, 1909 and 2004.</li>
+<li>Non-Windows devices that use Netlogon secure channel connections to domain controllers may be affected when enforcement begins and should be checked with their vendor.</li>
+</ul>
+
+<h2>Technical Summary</h2>
+<p>The vulnerability is in the Microsoft Windows Netlogon Remote Protocol (MS-NRPC). A flaw in how Netlogon secure channel authentication is implemented lets an unauthenticated attacker with network access to a domain controller impersonate any computer, including the domain controller itself, and reset the domain controller's computer account password. From there an attacker can obtain domain administrator privileges.</p>
+<p>Microsoft is addressing the issue in two phases: an initial deployment phase with updates released on or after August 11, 2020, and an enforcement phase with updates released on or after February 9, 2021, when vulnerable connections from non-compliant devices are blocked by default. Patched domain controllers log the following System events:</p>
+<div class="scroll">
+<table>
+<tr><th>Event ID</th><th>Meaning</th></tr>
+<tr><td>5827</td><td>Vulnerable Netlogon secure channel connection from a machine account was denied</td></tr>
+<tr><td>5828</td><td>Vulnerable Netlogon secure channel connection from a trust account was denied</td></tr>
+<tr><td>5829</td><td>Vulnerable Netlogon secure channel connection was allowed (deployment phase)</td></tr>
+<tr><td>5830 / 5831</td><td>Vulnerable connection allowed by the "Domain controller: Allow vulnerable Netlogon secure channel connections" group policy</td></tr>
+</table>
+</div>
+
+<div class="scroll">
+<table>
+<tr><th>CVE</th><th>Product</th><th>Impact</th><th>CVSS v3</th><th>Known Exploited</th><th>Severity</th></tr>
+<tr><td>CVE-2020-1472</td><td>Windows Server (domain controller role)</td><td>Elevation of privilege to domain administrator</td><td>10.0</td><td>Yes</td><td class="sev crit">CRITICAL</td></tr>
+</table>
+</div>
+<table class="legend">
+<tr><td class="sev crit">CRITICAL</td><td class="sev high">HIGH</td><td class="sev med">MEDIUM</td><td class="sev low">LOW</td><td class="sev info">INFO</td></tr>
+</table>
+
+<h2>Recommendation</h2>
+<p>Follow Microsoft's guidance in KB4557222:</p>
+<ol>
+<li>Update every domain controller, including read-only domain controllers, with the August 11, 2020 or later security updates.</li>
+<li>Monitor domain controller System event logs for event ID 5829 to find devices still making vulnerable Netlogon connections.</li>
+<li>Address each non-compliant device through the device vendor's supported update, or through the "Allow vulnerable Netlogon secure channel connections" group policy as a temporary exception for devices that cannot yet be updated.</li>
+<li>Enable enforcement mode by setting the <code>FullSecureChannelProtection</code> registry value to <code>1</code> on all domain controllers once non-compliant devices are addressed.</li>
+<li>Confirm patch status on every domain controller, for example with CISA's patch validation script, and report completion to the SOC.</li>
+</ol>
+
+<h2>References</h2>
+<ul>
+<li>Microsoft Security Response Center - CVE-2020-1472: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2020-1472">msrc.microsoft.com/update-guide/vulnerability/CVE-2020-1472</a></li>
+<li>Microsoft KB4557222 - How to manage the changes in Netlogon secure channel connections associated with CVE-2020-1472: <a href="https://support.microsoft.com/kb/4557222">support.microsoft.com/kb/4557222</a></li>
+<li>CISA Emergency Directive 20-04: <a href="https://www.cisa.gov/emergency-directive-20-04">cisa.gov/emergency-directive-20-04</a></li>
+<li>CISA alert - Unpatched Domain Controllers Remain Vulnerable to Netlogon Vulnerability: <a href="https://www.cisa.gov/news-events/alerts/2020/09/24/unpatched-domain-controllers-remain-vulnerable-netlogon-vulnerability">cisa.gov alert, September 24, 2020</a></li>
+<li>CERT/CC Vulnerability Note VU#490028: <a href="https://www.kb.cert.org/vuls/id/490028">kb.cert.org/vuls/id/490028</a></li>
+<li>NVD - CVE-2020-1472: <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-1472">nvd.nist.gov/vuln/detail/CVE-2020-1472</a></li>
+</ul>
+
+<p class="foot">Sample prepared by Julius Davis-Hochstein for portfolio use.</p>
+</div>
+</body>
+</html>
