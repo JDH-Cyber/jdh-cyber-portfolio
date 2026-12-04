@@ -24,7 +24,7 @@ build.mjs                    copies public/ to dist/ and stamps the footer date 
 
 ## Before the first deploy
 1. Blue team resume PDF is already in `public/` - replace `Julius_Davis-Hochstein_Resume_Blue_Team.pdf` (same name) whenever it changes.
-2. Replace `[YOUR DOMAIN]` in `public/assets/app.js` (footer) once the domain is registered.
+2. Optional: show the domain in the footer once it is registered (footer block in `public/assets/app.js`).
 3. Optional: add `<meta property="og:url" content="https://YOUR-DOMAIN/">` to `public/index.html`.
 
 ## Deploy on Cloudflare Pages (free)

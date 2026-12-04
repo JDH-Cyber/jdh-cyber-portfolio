@@ -1126,7 +1126,6 @@ ${(v.sugg || []).map((sg, i24) => html`
 <a class="cta ghost" href="#contact" onClick=${v.runResume}>Resume (PDF)</a>
 </div>
 <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font: 400 12px 'JetBrains Mono', monospace; color: var(--fg4)">
-<div>[YOUR DOMAIN]</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 18px">
 <span>last deployed ${v.deployed}</span>
 <span>build <span style="color: var(--acc)">${v.build}</span></span>
